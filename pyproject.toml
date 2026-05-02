@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pomo"
+version = "0.1.0"
+description = "A small pomodoro CLI with a SQLite log and rich ASCII stats."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "pomo contributors" }]
+keywords = ["pomodoro", "cli", "productivity", "timer", "focus"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6.0",
+    "freezegun>=1.5",
+]
+
+[project.scripts]
+pomo = "pomo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hwidfunp-bit/pomo"
+Issues = "https://github.com/hwidfunp-bit/pomo/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
